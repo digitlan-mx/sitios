@@ -209,7 +209,7 @@ textarea{min-height:76px;resize:vertical}
 
 <header class="hero" id="inicio">
   <h1 class="sr">Ahogadas el Chino — tortas ahogadas y tacos con la receta de la abuela, a domicilio en el Fresno, Guadalajara</h1>
-  <video id="vid" src="torta.mp4" poster="poster.jpg" autoplay loop playsinline preload="auto" width="480" height="854"></video>
+  <video id="vid" src="torta.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" width="480" height="854"></video>
   <button class="snd" id="snd" type="button" aria-pressed="false">🔊 Toca para activar el sonido</button>
 </header>
 
@@ -464,15 +464,11 @@ $("#gmaps").href = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
 }
 $("#waFloat").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Quiero pedir a domicilio.");
 
-/* Video hero: intenta con sonido; si el navegador lo bloquea, arranca mudo y se activa en el primer toque */
+/* Video hero: siempre arranca sin sonido; el sonido solo se activa con el botón */
 const v = $("#vid"), sb = $("#snd");
 const label = () => { sb.classList.toggle("on", !v.muted); sb.textContent = v.muted ? "🔊 Toca para activar el sonido" : "🔇 Quitar sonido"; sb.setAttribute("aria-pressed", String(!v.muted)); };
 const unmute = () => { v.muted = false; v.play().then(label).catch(() => { v.muted = true; label(); }); };
-v.muted = false;
-v.play().then(label).catch(() => { v.muted = true; v.play().catch(()=>{}); label();
-  const first = e => { if (e.target.closest("#snd")) return; unmute(); ["pointerdown","touchend","keydown"].forEach(k => document.removeEventListener(k, first)); };
-  ["pointerdown","touchend","keydown"].forEach(k => document.addEventListener(k, first));
-});
+v.muted = true; v.play().catch(()=>{}); label();
 sb.onclick = () => { if (v.muted) unmute(); else { v.muted = true; label(); } };
 $("#addr").textContent = ADDRESS;
 $("#hours").textContent = HOURS;
