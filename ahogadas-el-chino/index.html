@@ -76,6 +76,7 @@ a{color:inherit}
 .card strong{font-family:"Lilita One";font-weight:400;font-size:22px;display:block}
 .foot{background:var(--ink);color:#ffe9a8;text-align:center;font-size:14px;padding:26px 16px}
 .foot a{color:var(--y)}
+.redes{margin:0 0 12px;font-family:"Lilita One";font-size:20px}
 
 /* STICKY BAR */
 .bar{position:fixed;z-index:20;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:var(--r);border-top:4px solid var(--y)}
@@ -202,6 +203,32 @@ textarea{min-height:76px;resize:vertical}
 .carnes p{margin:0 0 12px;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips span{background:var(--y);border:3px solid var(--ink);border-radius:999px;padding:4px 14px;font-family:"Lilita One";font-size:20px}
+/* GALERIA MOSAICO */
+.gal2{background:var(--y);border-top:6px solid var(--r);border-bottom:6px solid var(--r)}
+.filt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.filt button{min-height:40px;padding:0 14px;border-radius:999px;border:3px solid var(--ink);background:#fff;color:var(--ink);font-family:"Lilita One";font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+.filt button[aria-pressed="true"]{background:var(--r);color:#fff}
+.mosaic{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(120px,38vw,170px);grid-auto-flow:dense;gap:8px}
+.tile{position:relative;margin:0;padding:0;border:3px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;box-shadow:3px 3px 0 var(--ink);display:block;width:100%;height:100%}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile img{display:block;width:100%;height:100%;object-fit:cover}
+button.tile{cursor:zoom-in}
+.tile.soon{background:repeating-linear-gradient(45deg,var(--r) 0 16px,var(--rd) 16px 32px);display:grid;place-items:center}
+.tile.soon span{max-width:90%;text-align:center;background:var(--y);color:var(--ink);border:3px solid var(--ink);border-radius:999px;padding:4px 12px;font-family:"Lilita One";font-size:17px;transform:rotate(-4deg)}
+.gal2 .go{margin-top:20px}
+@media(min-width:520px){.mosaic{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:120px}.tile.soon:not(.big) span{font-size:13px;padding:3px 8px;border-width:2px}}
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:40;background:rgba(20,6,2,.94);display:none;align-items:center;justify-content:center;touch-action:pan-y}
+.lb.open{display:flex}
+.lb img{max-width:100vw;max-height:84svh;object-fit:contain;display:block}
+.lb .lbx,.lb .lbp,.lb .lbn{position:absolute;width:48px;height:48px;border-radius:50%;border:3px solid var(--ink);background:var(--y);color:var(--ink);font:900 24px/1 Rubik;display:grid;place-items:center}
+.lb .lbx{top:calc(12px + env(safe-area-inset-top));right:12px}
+.lb .lbp{left:10px;top:50%;transform:translateY(-50%)}
+.lb .lbn{right:10px;top:50%;transform:translateY(-50%)}
+.lb .lbc{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));text-align:center;color:#ffe9a8;font-size:14px;padding:0 70px}
+/* FOTO DE LA ABUELA */
+.abfoto{margin:0 auto 18px;max-width:420px;border:4px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:6px 6px 0 var(--rd);transform:rotate(-1.5deg);background:#fff}
+.abfoto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -223,6 +250,7 @@ textarea{min-height:76px;resize:vertical}
 <section class="band abuela" id="receta">
   <div class="wrap">
     <h2 class="title">La receta de la abuela</h2>
+    <figure class="abfoto" id="abfoto" hidden><img alt="" width="800" height="600"></figure>
     <p>Las tortas del Chino se hacen con <b>la receta de su abuela</b>: un sabor único y especial que no vas a encontrar en otro lado.</p>
     <div class="seals"><span class="seal">Todo hecho del día</span><span class="seal">100% natural</span></div>
   </div>
@@ -261,10 +289,21 @@ textarea{min-height:76px;resize:vertical}
   </div>
 </section>
 
-<section class="band gal" id="fotos" hidden>
-  <div class="rvhead"><h2 class="title">Así se ve</h2></div>
-  <div class="rail auto" id="rail"></div>
+<section class="band gal2" id="fotos">
+  <div class="wrap">
+    <h2 class="title">Así se ve la ahogada</h2>
+    <div class="filt" id="filt" role="group" aria-label="Filtrar fotos" hidden></div>
+    <div class="mosaic" id="mosaic"></div>
+    <div class="go"><a class="btn red" id="igBtn" href="#" target="_blank" rel="noopener" hidden>Más fotos en Instagram</a></div>
+  </div>
 </section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto en grande">
+  <img id="lbImg" alt="">
+  <button class="lbx" type="button" id="lbX" aria-label="Cerrar">✕</button>
+  <button class="lbp" type="button" id="lbP" aria-label="Foto anterior">‹</button>
+  <button class="lbn" type="button" id="lbN" aria-label="Foto siguiente">›</button>
+  <p class="lbc" id="lbC"></p>
+</div>
 
 <section class="band rev" id="reviews">
   <div class="rvhead">
@@ -292,7 +331,7 @@ textarea{min-height:76px;resize:vertical}
 </section>
 </main>
 
-<footer class="foot">Ahogadas el Chino · Col. El Fresno, Guadalajara · Servicio a domicilio<br>Página hecha por <a href="https://digitlan.com" target="_blank" rel="noopener">Digitlán</a></footer>
+<footer class="foot"><p class="redes"><a id="igLink" href="#" target="_blank" rel="noopener">Instagram</a> · <a id="fbLink" href="#" target="_blank" rel="noopener">Facebook</a></p>Ahogadas el Chino · Col. El Fresno, Guadalajara · Servicio a domicilio<br>Página hecha por <a href="https://digitlan.com" target="_blank" rel="noopener">Digitlán</a></footer>
 
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C9 3 3.3 8.7 3.3 15.73c0 2.24.59 4.43 1.7 6.36L3.2 29l7.08-1.86a12.7 12.7 0 0 0 5.76 1.4h.01c7.03 0 12.74-5.7 12.74-12.73C28.79 8.7 23.07 3 16.04 3zm0 23.3h-.01a10.57 10.57 0 0 1-5.39-1.48l-.39-.23-4.2 1.1 1.12-4.1-.25-.42a10.56 10.56 0 0 1-1.62-5.66c0-5.84 4.75-10.6 10.6-10.6 2.83 0 5.49 1.1 7.49 3.1a10.52 10.52 0 0 1 3.1 7.5c0 5.85-4.76 10.59-10.45 10.59zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.82 1.03-1 1.25-.19.21-.37.24-.69.08-.32-.16-1.34-.49-2.55-1.57-.94-.84-1.58-1.88-1.76-2.2-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.54.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.15 3.09 1.31 3.3c.16.21 2.26 3.45 5.47 4.84.76.33 1.36.52 1.82.67.77.24 1.46.21 2.01.13.61-.09 1.88-.77 2.14-1.51.27-.74.27-1.37.19-1.51-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
@@ -337,6 +376,17 @@ textarea{min-height:76px;resize:vertical}
 
 <script>
 {
+/* ====== FOTOS DE LA GALERÍA (editar aquí) ======
+   Sube la foto a la carpeta fotos/ y agrega una línea:
+   {f:"archivo.jpg", alt:"qué se ve en la foto", cat:"Tortas"}
+   Categorías: "Tortas", "Tacos", "Torteros", "La abuela", "El local"
+   destacada:true = se usa también en "La receta de la abuela" (la primera que la tenga) */
+const FOTOS = [
+  {f:"1.jpg", alt:"Torta ahogada en plato de barro", cat:"Tortas", destacada:true},
+  {f:"2.jpg", alt:"Tacos dorados ahogados con col y limón", cat:"Tacos"},
+];
+const INSTAGRAM_URL = "https://www.instagram.com/ahogadaselchino/";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597178279554";
 /* ====== DATOS DEL NEGOCIO (editar aquí) ====== */
 const WA = "523327025813";              // WhatsApp con 52 + 10 dígitos, sin espacios
 const PHONE_TXT = "33 2702 5813";
@@ -374,37 +424,46 @@ $("#list").innerHTML = MENU.map(c => `<h3 class="cat">${c.cat}</h3>` + c.items.m
 const RADIO_KM = 3;                       // alcance de entrega (km) — ajustar al real
 const COLONIAS = [                        // puntos del radar: {n:"Colonia", a:ángulo 0-360, d:distancia 0-1}
 ];
-/* Fotos y reseñas: basta con subir imágenes numeradas 1.jpg, 2.jpg… a las carpetas fotos/ y reviews/ (minúsculas) */
-const probe = dir => new Promise(res => {
-  const out = [], exts = ["jpg","jpeg","png","webp","JPG","PNG","JPEG"];
-  const tryN = n => { if (n > 24) return res(out); let i = 0;
-    const tryE = () => { if (i >= exts.length) return res(out);
-      const src = `${dir}/${n}.${exts[i++]}`, im = new Image();
-      im.onload = () => { out.push(src); tryN(n + 1); }; im.onerror = tryE; im.src = src; };
-    tryE(); };
-  tryN(1);
-});
-const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
-function carousel(rail) {
-  if (still) return;
-  let pause = false;
-  ["pointerdown","touchstart","mouseenter","focusin"].forEach(k => rail.addEventListener(k, () => pause = true));
-  ["mouseleave","focusout"].forEach(k => rail.addEventListener(k, () => pause = false));
-  rail.addEventListener("touchend", () => setTimeout(() => pause = false, 4000));
-  setInterval(() => {
-    if (pause) return;
-    const f = rail.firstElementChild; if (!f) return;
-    const step = f.getBoundingClientRect().width + 12;
-    if (rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 8) rail.scrollTo({left: 0, behavior: "smooth"});
-    else rail.scrollBy({left: step, behavior: "smooth"});
-  }, 3200);
+/* Galería */
+{
+  const CATS = ["Tortas","Tacos","Torteros","La abuela","El local"];
+  const mz = $("#mosaic"), ft = $("#filt"), lb = $("#lb"), li = $("#lbImg");
+  let cat = "Todas", view = [], at = 0, back = null;
+  const src = x => "fotos/" + x.f;
+  const dest = FOTOS.find(x => x.destacada);
+  if (dest) { const fg = $("#abfoto"), im = fg.querySelector("img"); im.src = src(dest); im.alt = dest.alt; fg.hidden = false; }
+  if (INSTAGRAM_URL) { $("#igBtn").href = $("#igLink").href = INSTAGRAM_URL; $("#igBtn").hidden = false; }
+  $("#fbLink").href = FACEBOOK_URL;
+  const used = CATS.filter(c => FOTOS.some(x => x.cat === c));
+  if (used.length > 1) {
+    ft.innerHTML = ["Todas", ...used].map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join("");
+    ft.hidden = false;
+    ft.addEventListener("click", e => { const b = e.target.closest("[data-cat]"); if (!b) return; cat = b.dataset.cat;
+      ft.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); draw(); });
+  }
+  function draw() {
+    view = cat === "Todas" ? FOTOS : FOTOS.filter(x => x.cat === cat);
+    const big = i => i % 6 === 0 || i % 6 === 4;
+    const tiles = view.map((x, i) => `<button type="button" class="tile${big(i) ? " big" : ""}" data-i="${i}" aria-label="Ver en grande: ${x.alt}"><img src="${src(x)}" alt="${x.alt}" loading="lazy" width="600" height="600"></button>`);
+    const n = cat === "Todas" ? Math.max(0, 6 - view.length) : 0;
+    for (let k = 0; k < n; k++) tiles.push(`<div class="tile soon${big(view.length + k) ? " big" : ""}" aria-hidden="true"><span>Próximamente</span></div>`);
+    mz.innerHTML = tiles.join("");
+  }
+  const show = () => { const x = view[at]; li.src = src(x); li.alt = x.alt; $("#lbC").textContent = `${x.alt} · ${at + 1} de ${view.length}`;
+    $("#lbP").hidden = $("#lbN").hidden = view.length < 2; };
+  const go = d => { at = (at + d + view.length) % view.length; show(); };
+  const openLb = i => { back = document.activeElement; at = i; show(); lb.classList.add("open"); $("#lbX").focus(); };
+  const closeLb = () => { lb.classList.remove("open"); if (back) back.focus(); };
+  mz.addEventListener("click", e => { const t = e.target.closest("[data-i]"); if (t) openLb(+t.dataset.i); });
+  $("#lbX").onclick = closeLb; $("#lbP").onclick = () => go(-1); $("#lbN").onclick = () => go(1);
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => { if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") closeLb(); else if (e.key === "ArrowLeft") go(-1); else if (e.key === "ArrowRight") go(1); });
+  let x0 = null;
+  lb.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, {passive: true});
+  lb.addEventListener("touchend", e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); });
+  draw();
 }
-async function fill(dir, railId, secId, alt) {
-  const srcs = await probe(dir); if (!srcs.length) return;
-  $(railId).innerHTML = srcs.map(s => `<figure><img src="${s}" alt="${alt}" loading="lazy"></figure>`).join("");
-  $(secId).hidden = false; carousel($(railId));
-}
-fill("fotos", "#rail", "#fotos", "Foto de Ahogadas el Chino");
 const REVIEWS = [
  {
   "n": "Luis Fernando Borbolla Bonomi",
