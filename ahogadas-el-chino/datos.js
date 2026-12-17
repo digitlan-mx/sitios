@@ -1,0 +1,33 @@
+/* Datos de Ahogadas el Chino: los usan la página principal y la de /pedir.
+   Cambia aquí el WhatsApp, el menú, la dirección, el horario y las fotos. */
+/* ====== FOTOS DE LA GALERÍA (editar aquí) ======
+   Sube la foto a la carpeta fotos/ y agrega una línea:
+   {f:"archivo.jpg", alt:"qué se ve en la foto", cat:"Tortas"}
+   Categorías: "Tortas", "Tacos", "Torteros", "La abuela", "El local"
+   destacada:true = se usa también en "La receta de la abuela" (la primera que la tenga) */
+const FOTOS = [
+  {f:"1.jpg", alt:"Torta ahogada en plato de barro", cat:"Tortas", destacada:true},
+  {f:"2.jpg", alt:"Tacos dorados ahogados con col y limón", cat:"Tacos"},
+];
+const INSTAGRAM_URL = "https://www.instagram.com/ahogadaselchino/";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597178279554";
+/* ====== DATOS DEL NEGOCIO (editar aquí) ====== */
+const WA = "523327025813";              // WhatsApp con 52 + 10 dígitos, sin espacios
+const PHONE_TXT = "33 2702 5813";
+const ADDRESS = "Dirección por confirmar, sur de Guadalajara";
+const HOURS = "Horario por confirmar";
+const MAPS = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
+const MENU = [
+  {cat:"Pa' comer", items:[
+    {id:"torta", n:"Torta ahogada", d:"Birote salado y la carne que quieras, con la receta de la abuela", p:75},
+    {id:"tds", n:"Taco dorado sencillo", d:"Sin carne", p:10},
+    {id:"tdc", n:"Taco dorado c/carne", d:"De la carne que quieras", p:15},
+    {id:"tb", n:"Taco blando", d:"Tortilla recién hecha, de la carne que quieras", p:22}]},
+  {cat:"Pa' tomar", items:[
+    {id:"ref", n:"Refresco", p:28},
+    {id:"agua", n:"Agua de temporada", d:"½ litro", p:25}]}
+];
+const RADIO_KM = 3;                       // alcance de entrega (km) — ajustar al real
+const COLONIAS = [                        // puntos del radar: {n:"Colonia", a:ángulo 0-360, d:distancia 0-1}
+];
+/* ============================================ */
