@@ -1,4 +1,4 @@
-# Sitios
+# Digitlán — sitios
 
 Micrositios de Digitlán. Una carpeta por sitio.
 
