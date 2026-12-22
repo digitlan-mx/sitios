@@ -6,8 +6,6 @@ const SERVICIOS = {
   deportiva: 'Terapia deportiva',
   puncion: 'Punción seca',
   piedras: 'Masaje con piedras volcánicas',
-  corte: 'Corte de dama',
-  tinte: 'Tinte y corte',
   ceremonia: 'Ceremonia de cumpleaños',
 };
 
