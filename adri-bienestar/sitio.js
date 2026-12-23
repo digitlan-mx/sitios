@@ -102,10 +102,14 @@ $('visor').querySelector('button').addEventListener('click', () => $('visor').cl
 $('visor').addEventListener('click', (e) => { if (e.target === $('visor')) $('visor').close(); });
 $('visor').addEventListener('close', () => { $('visor').querySelector('iframe')?.remove(); });
 
-// ---- Botón flotante: se quita cuando el calendario ya está a la vista ----
-new IntersectionObserver((es) => {
-  $('flotante').style.visibility = es[es.length - 1].isIntersecting ? 'hidden' : 'visible';
-}, { threshold: 0.25 }).observe($('agenda'));
+// ---- Botón flotante: se quita cuando el botón del inicio o el calendario ya están a la vista ----
+const tapan = new Set();
+const flotanteObs = (el, threshold) => new IntersectionObserver((es) => {
+  es[es.length - 1].isIntersecting ? tapan.add(el) : tapan.delete(el);
+  $('flotante').style.visibility = tapan.size ? 'hidden' : 'visible';
+}, { threshold }).observe(el);
+flotanteObs($('agenda'), 0.25);
+flotanteObs(document.querySelector('a[href="#agenda"]'), 0);
 
 // ---- Aparición suave al hacer scroll ----
 function aparece(el) {
