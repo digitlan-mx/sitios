@@ -1,5 +1,7 @@
 /* Datos de Ahogadas el Chino: los usan la página principal y la de /pedir.
-   Cambia aquí el WhatsApp, el menú, la dirección, el horario y las fotos. */
+   Cambia aquí el WhatsApp, el menú, la dirección, el horario y las fotos.
+   Al cambiarlo, sube también el número ?v= en index.html y pedir/index.html
+   para que a todos les cargue la versión nueva. */
 /* ====== FOTOS DE LA GALERÍA (editar aquí) ======
    Sube la foto a la carpeta fotos/ y agrega una línea:
    {f:"archivo.jpg", alt:"qué se ve en la foto", cat:"Tortas"}
