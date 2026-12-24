@@ -12,12 +12,12 @@ const FOTOS = [
   {f:"2.jpg", alt:"Tacos dorados ahogados con col y limón", cat:"Tacos"},
 ];
 const INSTAGRAM_URL = "https://www.instagram.com/ahogadaselchino/";
-const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597178279554";
+const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597297515122";
 /* ====== DATOS DEL NEGOCIO (editar aquí) ====== */
 const WA = "523327025813";              // WhatsApp con 52 + 10 dígitos, sin espacios
 const PHONE_TXT = "33 2702 5813";
-const ADDRESS = "Dirección por confirmar, sur de Guadalajara";
-const HOURS = "Horario por confirmar";
+const ADDRESS = "C. Fresno 1757 esquina Olmo, Col. del Fresno, 44909 Guadalajara, Jal.";
+const HOURS = "Martes a domingo de 9 a.m. a 5 p.m.";
 const MAPS = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
 /* PROMO: para quitarla de todo el sitio cambia activa a false.
    hasta: último día de la promo, "AAAA-MM-DD"; vacío = sin fecha de fin */
