@@ -17,7 +17,12 @@ const PHONE_TXT = "33 2702 5813";
 const ADDRESS = "Dirección por confirmar, sur de Guadalajara";
 const HOURS = "Horario por confirmar";
 const MAPS = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
+/* PROMO: para quitarla de todo el sitio cambia activa a false.
+   hasta: último día de la promo, "AAAA-MM-DD"; vacío = sin fecha de fin */
+const PROMO = {activa:true, hasta:"", id:"navidad", n:"Paquete Navideño", d:"1 torta ahogada, 2 tacos dorados con carne y 1 refresco", p:125};
+const PROMO_VIGENTE = PROMO.activa && (!PROMO.hasta || new Date() <= new Date(PROMO.hasta + "T23:59:59"));
 const MENU = [
+  ...(PROMO_VIGENTE ? [{cat:"Promo de Navidad", items:[PROMO]}] : []),
   {cat:"Pa' comer", items:[
     {id:"torta", n:"Torta ahogada", d:"Birote salado y la carne que quieras, con la receta de la abuela", p:75},
     {id:"tds", n:"Taco dorado sencillo", d:"Sin carne", p:10},
