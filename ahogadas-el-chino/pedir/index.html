@@ -191,6 +191,13 @@ const save = () => { try { localStorage.setItem("chino-cart", JSON.stringify(car
 document.addEventListener("click", save);
 syncModo();
 paint();
+/* Llega desde el botón de la promo: la deja puesta en el pedido y baja hasta ella */
+if (PROMO_VIGENTE && location.hash === "#" + PROMO.id) {
+  if (!cart[PROMO.id]) { cart[PROMO.id] = 1; paint(); save(); }
+  history.replaceState(null, "", location.pathname);
+  const verPromo = () => $("#it-" + PROMO.id).scrollIntoView({block: "center", behavior: "instant"});
+  addEventListener("load", () => { verPromo(); document.fonts.ready.then(verPromo); });
+}
 }
 </script>
 </body>

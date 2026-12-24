@@ -19,6 +19,7 @@
 </head>
 <body>
 
+<a class="promobar" id="promobar" href="#promo" hidden>🎄 Paquete Navideño <b>$125</b> <span>Ver promo</span></a>
 <header class="hero" id="inicio">
   <h1 class="sr">Ahogadas el Chino — tortas ahogadas y tacos con la receta de la abuela, a domicilio en el Fresno, Guadalajara</h1>
   <video id="vid" src="torta.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" width="480" height="854"></video>
@@ -26,6 +27,12 @@
 </header>
 
 <main>
+<section class="promo" id="promo" aria-labelledby="promoT" hidden>
+  <h2 class="sr" id="promoT">Paquete Navideño: 1 torta ahogada, 2 tacos dorados con carne y 1 refresco, solo $125</h2>
+  <a class="promoimg" href="pedir/#navidad"><img src="promo-navidad.jpg" alt="Paquete Navideño: 1 torta ahogada, 2 tacos dorados con carne y 1 refresco, solo $125" width="1080" height="938"></a>
+  <div class="go"><a class="btn big" href="pedir/#navidad">🎄 Pedir el paquete</a></div>
+  <p>📍 Fresno 1757 esquina Olmo<br>Servicio a domicilio con área limitada</p>
+</section>
 <section class="tband" aria-label="Torta ahogada">
   <div class="torta"><img src="torta-baila.webp" alt="Torta ahogada de el Chino" width="436" height="396"></div>
   <p class="tcap">La mera mera <span class="price">$75</span></p>
@@ -126,6 +133,7 @@
 {
 
 const $ = s => document.querySelector(s);
+if (PROMO_VIGENTE) $("#promobar").hidden = $("#promo").hidden = false;
 
 /* Galería */
 {
