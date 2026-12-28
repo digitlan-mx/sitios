@@ -75,7 +75,7 @@
 <a class="promobar" id="promobar" href="#promo" hidden>🎄 Paquete Navideño <b>$125</b> <span>Ver promo</span></a>
 <header class="hero" id="inicio">
   <h1 class="sr">Ahogadas el Chino — tortas ahogadas y tacos con la receta de la abuela, a domicilio en el Fresno, Guadalajara</h1>
-  <video id="vid" src="torta.mp4" poster="poster.jpg" autoplay muted loop playsinline preload="auto" width="480" height="854"></video>
+  <video id="vid" src="hero.mp4" autoplay muted playsinline preload="auto" width="720" height="1280" style="background:#f5a900"></video>
   <button class="snd" id="snd" type="button" aria-pressed="false">🔊 Toca para activar el sonido</button>
 </header>
 
@@ -294,11 +294,14 @@ $("#gmaps").href = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
 }
 $("#waFloat").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Quiero pedir a domicilio.");
 
-/* Video hero: siempre arranca sin sonido; el sonido solo se activa con el botón */
+/* Video hero: siempre arranca sin sonido; el sonido solo se activa con el botón.
+   Corre una vez y se queda congelado en el logo; el botón lo repite con sonido */
 const v = $("#vid"), sb = $("#snd");
 const label = () => { sb.classList.toggle("on", !v.muted); sb.textContent = v.muted ? "🔊 Toca para activar el sonido" : "🔇 Quitar sonido"; sb.setAttribute("aria-pressed", String(!v.muted)); };
 const unmute = () => { v.muted = false; v.play().then(label).catch(() => { v.muted = true; label(); }); };
-v.muted = true; v.play().catch(()=>{}); label();
+const start = () => v.play().catch(e => { if (e.name === "NotAllowedError") v.poster = "hero-logo.jpg"; });
+v.muted = true; start(); label();
+v.addEventListener("ended", () => { v.muted = true; label(); });
 sb.onclick = () => { if (v.muted) unmute(); else { v.muted = true; label(); } };
 $("#addr").textContent = ADDRESS;
 $("#hours").textContent = HOURS;
@@ -306,7 +309,7 @@ $("#mapsBtn").href = MAPS;
 $("#waCall").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Tengo una pregunta:");
 $("#phoneTxt").textContent = "WhatsApp: " + PHONE_TXT;
 
-/* Aviso al entrar: una vez por visita */
+/* Aviso al entrar: una vez por visita. El video empieza cuando lo cierran */
 {
   const av = $("#aviso"), KEY = "chino-aviso";
   let visto = false;
@@ -316,6 +319,8 @@ $("#phoneTxt").textContent = "WhatsApp: " + PHONE_TXT;
     $("#avisoD").textContent = AVISO.d;
     $("#avisoX").onclick = () => av.close();
     av.addEventListener("click", e => { if (e.target === av) av.close(); });
+    v.autoplay = false; v.pause();
+    av.addEventListener("close", () => { v.currentTime = 0; start(); });
     av.showModal();
     try { sessionStorage.setItem(KEY, AVISO.t); } catch {}
   }
