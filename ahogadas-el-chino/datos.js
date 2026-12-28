@@ -17,8 +17,11 @@ const FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61597297515122";
 const WA = "523327025813";              // WhatsApp con 52 + 10 dígitos, sin espacios
 const PHONE_TXT = "33 2702 5813";
 const ADDRESS = "C. Fresno 1757 esquina Olmo, Col. del Fresno, 44909 Guadalajara, Jal.";
-const HOURS = "Martes a domingo de 9 a.m. a 5 p.m.";
+const HOURS = "Todos los días de 9 a.m. a 5 p.m.";
 const MAPS = "https://maps.app.goo.gl/doWhHBBceiTgPe1q9";
+/* AVISO: ventanita al entrar a la página principal (sale una vez por visita).
+   Para quitarla cambia activa a false */
+const AVISO = {activa:true, t:"¡Ya abrimos los lunes!", d:"Te esperamos de 9 a.m. a 5 p.m."};
 /* PROMO: para quitarla de todo el sitio cambia activa a false.
    hasta: último día de la promo, "AAAA-MM-DD"; vacío = sin fecha de fin */
 const PROMO = {activa:true, hasta:"", id:"navidad", n:"Paquete Navideño", d:"1 torta ahogada, 2 tacos dorados con carne y 1 refresco", p:125};
