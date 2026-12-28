@@ -68,7 +68,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@500;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilos.css?v=20261224b">
+<link rel="stylesheet" href="estilos.css?v=20261228">
 </head>
 <body>
 
@@ -180,8 +180,15 @@
   <a href="pedir/" class="hot">🛵 Pedir a domicilio</a>
 </nav>
 
+<dialog class="aviso" id="aviso" aria-labelledby="avisoT">
+  <button class="x" type="button" id="avisoX" aria-label="Cerrar aviso">✕</button>
+  <img src="icono-192.png" width="120" height="120" alt="">
+  <h2 id="avisoT"></h2>
+  <p id="avisoD"></p>
+  <a class="btn red" href="pedir/">🛵 Pedir a domicilio</a>
+</dialog>
 
-<script src="datos.js?v=20261224b"></script>
+<script src="datos.js?v=20261228"></script>
 <script>
 {
 
@@ -298,6 +305,21 @@ $("#hours").textContent = HOURS;
 $("#mapsBtn").href = MAPS;
 $("#waCall").href = `https://wa.me/${WA}?text=` + encodeURIComponent("¡Qué onda mi Chino! Tengo una pregunta:");
 $("#phoneTxt").textContent = "WhatsApp: " + PHONE_TXT;
+
+/* Aviso al entrar: una vez por visita */
+{
+  const av = $("#aviso"), KEY = "chino-aviso";
+  let visto = false;
+  try { visto = sessionStorage.getItem(KEY) === AVISO.t; } catch {}
+  if (AVISO.activa && !visto && av.showModal) {
+    $("#avisoT").textContent = AVISO.t;
+    $("#avisoD").textContent = AVISO.d;
+    $("#avisoX").onclick = () => av.close();
+    av.addEventListener("click", e => { if (e.target === av) av.close(); });
+    av.showModal();
+    try { sessionStorage.setItem(KEY, AVISO.t); } catch {}
+  }
+}
 
 }
 </script>
