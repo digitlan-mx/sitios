@@ -29,13 +29,18 @@ const PROMO_VIGENTE = PROMO.activa && (!PROMO.hasta || new Date() <= new Date(PR
 const MENU = [
   ...(PROMO_VIGENTE ? [{cat:"Promo de Navidad", items:[PROMO]}] : []),
   {cat:"Pa' comer", items:[
-    {id:"torta", n:"Torta ahogada", d:"Birote salado y la carne que quieras, con la receta de la abuela", p:75},
-    {id:"tds", n:"Taco dorado sencillo", d:"Sin carne", p:10},
-    {id:"tdc", n:"Taco dorado c/carne", d:"De la carne que quieras", p:15},
-    {id:"tb", n:"Taco blando", d:"Tortilla recién hecha, de la carne que quieras", p:22}]},
+    {id:"torta", n:"Torta ahogada", d:"Birote salado con carnitas, buche o lengua y la receta de la abuela", p:80},
+    {id:"tortapc", n:"Torta de panza o cachete", d:"Dinos cuál quieres al hacer tu pedido", p:85},
+    {id:"tds", n:"Taco dorado sencillo", d:"Sin carne", p:12},
+    {id:"tdc", n:"Taco dorado c/carne", d:"De la carne que quieras", p:22},
+    {id:"tb", n:"Taco blando", d:"Tortilla recién hecha, de la carne que quieras", p:22},
+    {id:"tos", n:"Tostada", p:25},
+    {id:"qs", n:"Quesadilla sencilla", p:20},
+    {id:"qc", n:"Quesadilla con carne", d:"De la carne que quieras", p:25}]},
   {cat:"Pa' tomar", items:[
-    {id:"ref", n:"Refresco", p:28},
-    {id:"agua", n:"Agua de temporada", d:"½ litro", p:25}]}
+    {id:"ref", n:"Refresco", p:30},
+    {id:"agua", n:"Agua de temporada", d:"½ litro", p:28},
+    {id:"cafe", n:"Café", p:20}]}
 ];
 const RADIO_KM = 3;                       // alcance de entrega (km) — ajustar al real
 const COLONIAS = [                        // puntos del radar: {n:"Colonia", a:ángulo 0-360, d:distancia 0-1}
